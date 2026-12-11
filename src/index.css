@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Tiro Bangla", "Fraunces", Georgia, serif;
+  --font-sans: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-sindoor: #9E191E;
+  --color-sindoor-dark: #741014;
+  --color-obsidian: #110C0B;
+  --color-obsidian-soft: #1B1311;
+  --color-gold: #C8922E;
+  --color-gold-light: #E8C574;
+  --color-alabaster: #F9F6F1;
+  --color-surface: #F1ECE3;
+  --color-ink: #151110;
+  --color-ink-muted: #5A4E49;
+  --color-hairline: #E2D9CC;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes kenBurnsZoomIn {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.13) translate3d(-1.6%, -1%, 0);
+  }
+}
+
+@keyframes kenBurnsPanRight {
+  0% {
+    transform: scale(1.11) translate3d(-1.8%, 0.6%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(1.4%, -0.6%, 0);
+  }
+}
+
+@keyframes slideProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-ken-burns-in {
+  animation: kenBurnsZoomIn 8.5s ease-out forwards;
+}
+
+.animate-ken-burns-pan {
+  animation: kenBurnsPanRight 8.5s ease-out forwards;
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: slideProgress 6.2s linear forwards;
+}
+
+.ticket-sold-slash {
+  background-image: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    rgba(158, 25, 30, 0.72) 50%,
+    transparent calc(50% + 1px)
+  );
+}
+
+.perforated-edge {
+  background-image: radial-gradient(circle at 0 50%, #FAF6F0 6px, transparent 6.5px),
+    radial-gradient(circle at 100% 50%, #FAF6F0 6px, transparent 6.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns-in,
+  .animate-ken-burns-pan,
+  .animate-slide-progress {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
