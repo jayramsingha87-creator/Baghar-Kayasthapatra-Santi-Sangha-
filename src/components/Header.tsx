@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import { Globe, Menu as MenuIcon, X } from 'lucide-react';
 import { CLUB_INFO, CLUB_LOGO_PATH, NAV_ITEMS, t } from '../data/content';
 import { Language, NavSection } from '../types';
@@ -25,7 +24,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#110C0B]/92 backdrop-blur-xl border-b border-[#E8C574]/18 text-[#F9F6F1]">
+    <header className="sticky top-0 z-40 bg-[#110C0B]/95 backdrop-blur-xl border-b border-[#E8C574]/20 text-[#F9F6F1]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4 lg:gap-8">
         {/* Zone 1: Brand Lockup */}
         <button
@@ -46,11 +45,8 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </button>
 
-        {/* Zone 2: Exact 6 Top Navigation Links with Spring Indicator */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1"
-        >
+        {/* Zone 2: Exact 6 Top Navigation Links */}
+        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -59,19 +55,15 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => handleNavClick(item.id)}
                 className={`relative px-3.5 py-2 text-[14.5px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8C574] ${
-                  isActive
-                    ? 'text-[#E8C574]'
-                    : 'text-[#F9F6F1]/80 hover:text-[#F9F6F1]'
+                  isActive ? 'text-[#E8C574]' : 'text-[#F9F6F1]/80 hover:text-[#F9F6F1]'
                 }`}
               >
-                <span className="relative z-10">{t(item.label, lang)}</span>
-                {isActive && (
-                  <motion.span
-                    layoutId="activeNavIndicator"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute left-3.5 right-3.5 -bottom-[1px] h-[2px] bg-[#E8C574]"
-                  />
-                )}
+                <span>{t(item.label, lang)}</span>
+                <span
+                  className={`absolute left-3.5 right-3.5 -bottom-[1px] h-[2px] bg-[#E8C574] transition-transform duration-200 origin-left ${
+                    isActive ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
               </button>
             );
           })}

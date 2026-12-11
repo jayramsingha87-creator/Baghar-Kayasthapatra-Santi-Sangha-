@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { CheckCircle2, X } from 'lucide-react';
 import {
   CompetitionCategoryId,
@@ -183,66 +182,56 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`${activeSection}-${activeSection === 'events' ? eventsSubView : 'root'}`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {activeSection === 'home' && (
-              <HomeSection
-                lang={lang}
-                bookedLotteryCount={bookedLotteryCount}
-                totalCompetitionCount={totalCompetitionCount}
-                onNavigate={handleNavigate}
-                onOpenLottery={handleOpenLottery}
-                onOpenCompetition={handleOpenCompetition}
-              />
-            )}
+        {activeSection === 'home' && (
+          <HomeSection
+            lang={lang}
+            bookedLotteryCount={bookedLotteryCount}
+            totalCompetitionCount={totalCompetitionCount}
+            onNavigate={handleNavigate}
+            onOpenLottery={handleOpenLottery}
+            onOpenCompetition={handleOpenCompetition}
+          />
+        )}
 
-            {activeSection === 'events' && (
-              <EventsSection
-                lang={lang}
-                initialSubView={eventsSubView}
-                lotteryBookings={lotteryBookings}
-                onConfirmLotteryBooking={handleConfirmLotteryBooking}
-                competitionEntries={competitionEntries}
-                onAddCompetitionEntry={handleAddCompetitionEntry}
-                onNotify={setToastMsg}
-              />
-            )}
+        {activeSection === 'events' && (
+          <EventsSection
+            lang={lang}
+            initialSubView={eventsSubView}
+            lotteryBookings={lotteryBookings}
+            onConfirmLotteryBooking={handleConfirmLotteryBooking}
+            competitionEntries={competitionEntries}
+            onAddCompetitionEntry={handleAddCompetitionEntry}
+            onNotify={setToastMsg}
+          />
+        )}
 
-            {activeSection === 'discussion' && (
-              <DiscussionSection
-                lang={lang}
-                posts={discussions}
-                onAddPost={handleAddDiscussionPost}
-                onLikePost={handleLikePost}
-                onAddReply={handleAddReply}
-                onNotify={setToastMsg}
-              />
-            )}
+        {activeSection === 'discussion' && (
+          <DiscussionSection
+            lang={lang}
+            posts={discussions}
+            onAddPost={handleAddDiscussionPost}
+            onLikePost={handleLikePost}
+            onAddReply={handleAddReply}
+            onNotify={setToastMsg}
+          />
+        )}
 
-            {activeSection === 'contact' && (
-              <ContactSection lang={lang} onNotify={setToastMsg} />
-            )}
+        {activeSection === 'contact' && (
+          <ContactSection lang={lang} onNotify={setToastMsg} />
+        )}
 
-            {activeSection === 'gallery' && <GallerySection lang={lang} />}
+        {activeSection === 'gallery' && <GallerySection lang={lang} />}
 
-            {activeSection === 'menu' && (
-              <MenuHubSection
-                lang={lang}
-                lotteryBookings={lotteryBookings}
-                competitionEntries={competitionEntries}
-                onOpenLottery={handleOpenLottery}
-                onOpenCompetition={handleOpenCompetition}
-                onNotify={setToastMsg}
-              />
-            )}
-          </motion.div>
-        </AnimatePresence>
+        {activeSection === 'menu' && (
+          <MenuHubSection
+            lang={lang}
+            lotteryBookings={lotteryBookings}
+            competitionEntries={competitionEntries}
+            onOpenLottery={handleOpenLottery}
+            onOpenCompetition={handleOpenCompetition}
+            onNotify={setToastMsg}
+          />
+        )}
       </main>
 
       <Footer lang={lang} onNavigate={handleNavigate} />

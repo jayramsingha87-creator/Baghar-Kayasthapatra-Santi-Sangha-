@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Calendar, MapPin, Ticket, Trophy } from 'lucide-react';
-import { CLUB_INFO, GALLERY_PHOTOS, PUJA_SCHEDULE, t } from '../data/content';
+import { GALLERY_PHOTOS, PUJA_SCHEDULE, t } from '../data/content';
 import { Language, NavSection } from '../types';
 import { HeroSlideshow } from './HeroSlideshow';
 
@@ -22,16 +21,16 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
   onOpenLottery,
   onOpenCompetition,
 }) => {
-  const [selectedDayIdx, setSelectedDayIdx] = useState(2); // Highlight Maha Ashtami by default
+  const [selectedDayIdx, setSelectedDayIdx] = useState(2);
   const availableTickets = Math.max(0, 500 - bookedLotteryCount);
   const lotteryPercent = Math.round((bookedLotteryCount / 500) * 100);
 
   const schedulePhotos = [
-    GALLERY_PHOTOS[4], // Shashthi / Khuti Puja
-    GALLERY_PHOTOS[8], // Saptami Nabapatrika Ghat
-    GALLERY_PHOTOS[2], // Ashtami Sandhi Puja 108 Lamps
-    GALLERY_PHOTOS[0], // Navami Full Idol
-    GALLERY_PHOTOS[13], // Dashami Boron
+    GALLERY_PHOTOS[4],
+    GALLERY_PHOTOS[8],
+    GALLERY_PHOTOS[2],
+    GALLERY_PHOTOS[0],
+    GALLERY_PHOTOS[13],
   ];
 
   const activeSchedule = PUJA_SCHEDULE[selectedDayIdx];
@@ -120,7 +119,9 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                 </span>
               </p>
               <p className="text-xs font-semibold text-[#9E191E] group-hover:underline">
-                {lang === 'bn' ? 'সংগীত · নৃত্য · কবিতা · অংকন · কুইজ' : 'Music · Dance · Poetry · Drawing · Quiz'}
+                {lang === 'bn'
+                  ? 'সংগীত · নৃত্য · কবিতা · অংকন · কুইজ'
+                  : 'Music · Dance · Poetry · Drawing · Quiz'}
               </p>
             </button>
           </div>
@@ -149,7 +150,6 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left 7 Cols: Interactive Day Selector List */}
           <div className="lg:col-span-7 flex flex-col justify-between divide-y divide-[#E2D9CC] border-y border-[#E2D9CC]">
             {PUJA_SCHEDULE.map((item, idx) => {
               const isSelected = idx === selectedDayIdx;
@@ -195,26 +195,15 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
             })}
           </div>
 
-          {/* Right 5 Cols: Synchronized Editorial Visual Card */}
           <div className="lg:col-span-5 relative rounded-xl overflow-hidden bg-[#110C0B] border border-[#E2D9CC] min-h-[340px] lg:min-h-full">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activePhoto.id + selectedDayIdx}
-                initial={{ opacity: 0.25, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0.25 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute inset-0"
-              >
-                <img
-                  src={activePhoto.src}
-                  alt={t(activePhoto.title, lang)}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A0A]/92 via-[#0F0A0A]/35 to-transparent" />
-              </motion.div>
-            </AnimatePresence>
+            <img
+              key={activePhoto.id}
+              src={activePhoto.src}
+              alt={t(activePhoto.title, lang)}
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A0A]/92 via-[#0F0A0A]/35 to-transparent" />
 
             <div className="relative z-10 h-full flex flex-col justify-end p-6 sm:p-7 text-[#F9F6F1]">
               <p className="font-mono text-xs text-[#E8C574] tabular-nums">
@@ -231,7 +220,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
         </div>
       </section>
 
-      {/* 4. Asymmetric Editorial Bento Showcase — Festival Highlights & Quick Portals */}
+      {/* 4. Asymmetric Editorial Bento Showcase */}
       <section className="bg-[#110C0B] text-[#F9F6F1] border-t border-[#E8C574]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-22">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -257,9 +246,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
             </button>
           </div>
 
-          {/* Asymmetric 12-Col Bento Grid */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            {/* Lead Large Photo */}
             <figure
               onClick={() => onNavigate('gallery')}
               className="md:col-span-7 relative rounded-xl overflow-hidden border border-[#F9F6F1]/12 group cursor-pointer min-h-[300px] sm:min-h-[380px]"
@@ -280,7 +267,6 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
               </figcaption>
             </figure>
 
-            {/* Right Stack: Lottery CTA Tile + 2 Companion Photos */}
             <div className="md:col-span-5 grid grid-cols-2 gap-5">
               <div className="col-span-2 rounded-xl bg-gradient-to-br from-[#9E191E] to-[#6B0E12] border border-[#E8C574]/35 p-6 flex flex-col justify-between gap-5">
                 <div className="flex items-start justify-between gap-3">

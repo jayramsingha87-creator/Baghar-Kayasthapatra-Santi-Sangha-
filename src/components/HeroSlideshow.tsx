@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Pause, Play, Ticket } from 'lucide-react';
 import { CLUB_INFO, CLUB_LOGO_PATH, HERO_SLIDES, t } from '../data/content';
 import { Language } from '../types';
@@ -40,34 +39,41 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
 
   return (
     <section className="relative w-full min-h-[640px] lg:min-h-[740px] overflow-hidden bg-[#110C0B] text-[#F9F6F1] flex flex-col justify-between">
-      {/* Full-Bleed Animated Ken Burns + Crossfade Background */}
-      <AnimatePresence mode="sync">
-        <motion.div
-          key={currentSlide.id}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0"
-        >
-          <img
-            src={currentSlide.src}
-            alt={t(currentSlide.title, lang)}
-            referrerPolicy="no-referrer"
-            className={`w-full h-full object-cover object-center ${
-              currentIndex % 2 === 0 ? 'animate-ken-burns-in' : 'animate-ken-burns-pan'
-            }`}
-          />
-        </motion.div>
-      </AnimatePresence>
+      {/* Pure CSS Stacked Crossfade + Ken Burns Background (always visible immediately) */}
+      <div className="absolute inset-0" aria-hidden="true">
+        {HERO_SLIDES.map((slide, idx) => {
+          const isActive = idx === currentIndex;
+          return (
+            <div
+              key={slide.id}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+                isActive ? 'opacity-100 z-[1]' : 'opacity-0 z-0'
+              }`}
+            >
+              <img
+                src={slide.src}
+                alt={t(slide.title, lang)}
+                referrerPolicy="no-referrer"
+                className={`w-full h-full object-cover object-center ${
+                  isActive
+                    ? idx % 2 === 0
+                      ? 'animate-ken-burns-in'
+                      : 'animate-ken-burns-pan'
+                    : ''
+                }`}
+              />
+            </div>
+          );
+        })}
+      </div>
 
       {/* Architectural Editorial Scrim */}
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0F0A0A]/94 via-[#160C0B]/78 to-[#110C0B]/48"
+        className="absolute inset-0 z-[2] bg-gradient-to-r from-[#0F0A0A]/94 via-[#160C0B]/78 to-[#110C0B]/48"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-[#110C0B] via-transparent to-[#110C0B]/40"
+        className="absolute inset-0 z-[2] bg-gradient-to-t from-[#110C0B] via-transparent to-[#110C0B]/40"
         aria-hidden="true"
       />
 
@@ -166,44 +172,38 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
               </div>
 
               {/* Active Front Card */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentSlide.id}
-                  initial={{ opacity: 0, y: 20, rotateY: 12, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, rotateY: -2, scale: 1 }}
-                  exit={{ opacity: 0, y: -16, rotateY: -10, scale: 0.95 }}
-                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0 rounded-xl overflow-hidden border border-[#E8C574]/65 shadow-2xl bg-[#110C0B]"
-                >
-                  <img
-                    src={currentSlide.src}
-                    alt={t(currentSlide.title, lang)}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D0807]/95 via-[#0D0807]/65 to-transparent p-4 sm:p-5">
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#E8C574] tabular-nums">
-                      <span>
-                        {String(currentIndex + 1).padStart(2, '0')} /{' '}
-                        {String(HERO_SLIDES.length).padStart(2, '0')}
-                      </span>
-                      <span>{t(currentSlide.dateLabel, lang)}</span>
-                    </div>
-                    <p className="font-display text-base sm:text-lg font-bold text-[#F9F6F1] line-clamp-1 mt-1">
-                      {t(currentSlide.title, lang)}
-                    </p>
+              <div
+                key={currentSlide.id}
+                className="absolute inset-0 rounded-xl overflow-hidden border border-[#E8C574]/65 shadow-2xl bg-[#110C0B] transition-all duration-700"
+                style={{ transform: 'rotateY(-2deg)' }}
+              >
+                <img
+                  src={currentSlide.src}
+                  alt={t(currentSlide.title, lang)}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D0807]/95 via-[#0D0807]/65 to-transparent p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#E8C574] tabular-nums">
+                    <span>
+                      {String(currentIndex + 1).padStart(2, '0')} /{' '}
+                      {String(HERO_SLIDES.length).padStart(2, '0')}
+                    </span>
+                    <span>{t(currentSlide.dateLabel, lang)}</span>
                   </div>
-                </motion.div>
-              </AnimatePresence>
+                  <p className="font-display text-base sm:text-lg font-bold text-[#F9F6F1] line-clamp-1 mt-1">
+                    {t(currentSlide.title, lang)}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Bottom Interactive Architectural Filmstrip & Progress Rail */}
-      <div className="relative z-10 border-t border-[#F9F6F1]/12 bg-[#110C0B]/70 backdrop-blur-md">
+      <div className="relative z-10 border-t border-[#F9F6F1]/12 bg-[#110C0B]/75 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          {/* Clickable Thumbnail Filmstrip */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
             {HERO_SLIDES.map((slide, idx) => {
               const isCurrent = idx === currentIndex;
@@ -236,7 +236,6 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
             })}
           </div>
 
-          {/* Playback Controls */}
           <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
             <span className="font-mono text-xs text-[#E4D9C8]/75 tabular-nums mr-1">
               {String(currentIndex + 1).padStart(2, '0')} /{' '}
