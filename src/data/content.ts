@@ -8,7 +8,7 @@ import {
   NavSection,
 } from '../types';
 
-export const CLUB_LOGO_PATH = '/assets/aistudio/53362__1__f9e5e5b5.png';
+export const CLUB_LOGO_PATH = './assets/aistudio/53362__1__f9e5e5b5.png';
 export const WHATSAPP_GROUP_URL =
   'https://chat.whatsapp.com/Ih3TSClsUpR167FrkJipjX?s=cl&p=a&iam=2';
 export const LOTTERY_TICKET_PRICE = 50;
@@ -53,7 +53,7 @@ export const NAV_ITEMS: { id: NavSection; label: BilingualText }[] = [
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'p1',
-    src: '/assets/aistudio/IMG20261015192838_e439c736.jpg',
+    src: './assets/aistudio/IMG20261015192838_e439c736.jpg',
     title: { bn: 'মাতৃ প্রতিমা ও মণ্ডপসজ্জা ২০২৬', en: 'Maa Durga Idol & Floral Pandal 2026' },
     caption: {
       bn: 'বাঘাড় কায়স্থপাড়া শান্তি সংঘের শারদীয় দুর্গোৎসবের মূল প্রতিমা ও পুষ্পমণ্ডপ',
@@ -65,7 +65,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p2',
-    src: '/assets/aistudio/IMG-20261017-WA0053_a43c150a.jpg',
+    src: './assets/aistudio/IMG-20261017-WA0053_a43c150a.jpg',
     title: { bn: 'অষ্টমী প্রভাতে ক্লাব সদস্যবৃন্দ', en: 'Club Committee on Maha Ashtami Morning' },
     caption: {
       bn: 'ঐতিহ্যবাহী পাঞ্জাবি ও ধুতিতে সজ্জিত শান্তি সংঘের সদস্যদের সমবেত মুহূর্ত',
@@ -77,7 +77,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p3',
-    src: '/assets/aistudio/IMG-20261019-WA0039_03f4dfd4.jpg',
+    src: './assets/aistudio/IMG-20261019-WA0039_03f4dfd4.jpg',
     title: { bn: 'সন্ধিপূজায় ১০৮ প্রদীপ প্রজ্জ্বলন', en: '108 Clay Lamps During Sandhi Puja' },
     caption: {
       bn: 'অষ্টমী ও নবমীর সন্ধিক্ষণে মায়ের চরণে নিবেদিত ১০৮টি মঙ্গল প্রদীপ',
@@ -89,7 +89,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p4',
-    src: '/assets/aistudio/IMG-20261017-WA0027_ff135e33.jpg',
+    src: './assets/aistudio/IMG-20261017-WA0027_ff135e33.jpg',
     title: { bn: 'মায়ের প্রাঙ্গণে পাড়ার মা ও বোনেরা', en: 'Festive Gathering Before the Pandal' },
     caption: {
       bn: 'পুষ্পাঞ্জলি শেষে প্রতিমার সামনে উৎসবমুখর মুহূর্তে বাঘাড় কায়স্থপাড়ার মহিলারা',
@@ -101,7 +101,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p5',
-    src: '/assets/aistudio/IMG-20260823-WA0089_19106448.jpg',
+    src: './assets/aistudio/IMG-20260823-WA0089_19106448.jpg',
     title: { bn: 'খুঁটি পূজা ও দুর্গোৎসব সূচনা', en: 'Khuti Puja & Festival Inauguration' },
     caption: {
       bn: 'পুরোহিত মশাই ও ক্লাব সদস্যদের উপস্থিতিতে শান্তি সংঘের দুর্গোৎসবের শুভ সূচনা',
@@ -113,7 +113,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p6',
-    src: '/assets/aistudio/IMG-20261015-WA0070_aede5207.jpg',
+    src: './assets/aistudio/IMG-20261015-WA0070_aede5207.jpg',
     title: { bn: 'প্রবীণ ও নবীন সদস্যদের মিলন', en: 'Elders & Youth Together at the Pandal' },
     caption: {
       bn: 'মায়ের মঞ্চে ক্লাবের প্রবীণ ও তরুণ সদস্যদের আনন্দঘন সান্নিধ্য',
@@ -125,7 +125,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p7',
-    src: '/assets/aistudio/IMG-20261017-WA0059_b829f736.jpg',
+    src: './assets/aistudio/IMG-20261017-WA0059_b829f736.jpg',
     title: { bn: 'উৎসবের রঙে শান্তি সংঘের তরুণ দল', en: 'Youth Committee in Festive Spirits' },
     caption: {
       bn: 'রঙিন ছাতার তলায় পূজার আনন্দে মেতে ওঠা ক্লাবের তরুণ কর্মীবৃন্দ',
@@ -137,7 +137,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p8',
-    src: '/assets/aistudio/IMG-20261017-WA0030_7baab19c.jpg',
+    src: './assets/aistudio/IMG-20261017-WA0030_7baab19c.jpg',
     title: { bn: 'মায়ের দিব্য মুখমণ্ডল', en: 'Divine Close-Up of Maa Durga' },
     caption: {
       bn: 'সোনালি মুকুট ও ত্রিনয়নে উদ্ভাসিত মা দুর্গার অপূর্ব মাতৃরূপ',
@@ -149,7 +149,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p9',
-    src: '/assets/aistudio/IMG-20261021-WA0031_56214b08.jpg',
+    src: './assets/aistudio/IMG-20261021-WA0031_56214b08.jpg',
     title: { bn: 'নবপত্রিকা স্নান যাত্রা — পুকুরঘাটে সমবেত পাড়াবাসী', en: 'Nabapatrika Ritual at the Village Pond' },
     caption: {
       bn: 'মহাসপ্তমীর সকালে মঙ্গল ঘট ও নবপত্রিকা স্নানে সমগ্র কায়স্থপাড়া পরিবার',
@@ -160,7 +160,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p10',
-    src: '/assets/aistudio/IMG-20261015-WA0074_96f228a1.jpg',
+    src: './assets/aistudio/IMG-20261015-WA0074_96f228a1.jpg',
     title: { bn: 'আগমনী — নীল আকাশের নিচে মা দুর্গা', en: 'Agomoni — Maa Durga Beneath Autumn Skies' },
     caption: {
       bn: 'শরতের নীল আকাশের পটভূমিতে মণ্ডপে মায়ের আগমনের ঐতিহাসিক মুহূর্ত',
@@ -171,7 +171,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p11',
-    src: '/assets/aistudio/IMG-20261017-WA0009_5410e134.jpg',
+    src: './assets/aistudio/IMG-20261017-WA0009_5410e134.jpg',
     title: { bn: 'পুষ্পমাল্যে শোভিত দশভুজা', en: 'Maa Durga Adorned with Fresh Garlands' },
     caption: {
       bn: 'গাঁদা ও জবা ফুলের মালায় সুসজ্জিত মাতৃ প্রতিমা',
@@ -182,7 +182,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p12',
-    src: '/assets/aistudio/IMG-20261016-WA0025_c297133e.jpg',
+    src: './assets/aistudio/IMG-20261016-WA0025_c297133e.jpg',
     title: { bn: 'সন্ধ্যা আরতির আলোয় মা', en: 'Evening Illumination on Maa Durga' },
     caption: {
       bn: 'সন্ধ্যা আরতির সময় আলোকচ্ছটায় মায়ের করুণাময়ী রূপ',
@@ -193,7 +193,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p13',
-    src: '/assets/aistudio/IMG-20261019-WA0025_a3c17857.jpg',
+    src: './assets/aistudio/IMG-20261019-WA0025_a3c17857.jpg',
     title: { bn: 'ভক্তের চোখে মাতৃ দর্শন', en: 'Capturing Maa’s Darshan' },
     caption: {
       bn: 'পূজা মণ্ডপে আরতির মুহূর্তে ক্যামেরাবন্দি মায়ের দর্শন',
@@ -204,7 +204,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p14',
-    src: '/assets/aistudio/IMG-20261021-WA0027_d1907ff5.jpg',
+    src: './assets/aistudio/IMG-20261021-WA0027_d1907ff5.jpg',
     title: { bn: 'বিজয়া দশমী — বরণ ও মিষ্টিমুখ', en: 'Vijaya Dashami — Boron Rituals' },
     caption: {
       bn: 'প্রাচীন মন্দিরের পাশে দশমীর বরণ থালা হাতে পাড়ার মহিলারা',
@@ -215,7 +215,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p15',
-    src: '/assets/aistudio/IMG-20261021-WA0060_abf5007b.jpg',
+    src: './assets/aistudio/IMG-20261021-WA0060_abf5007b.jpg',
     title: { bn: 'কলাবউ ও মঙ্গল ঘট শোভাযাত্রা', en: 'Kola Bou & Mangal Ghat Procession' },
     caption: {
       bn: 'মহাসপ্তমীতে কলাবউ ও পবিত্র মঙ্গল ঘট নিয়ে মণ্ডপ অভিমুখে যাত্রা',
@@ -226,7 +226,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p16',
-    src: '/assets/aistudio/IMG-20261021-WA0064_224207d4.jpg',
+    src: './assets/aistudio/IMG-20261021-WA0064_224207d4.jpg',
     title: { bn: 'সপ্তমী প্রভাতে মঙ্গল ঘট উত্তোলন', en: 'Mangal Ghat Ceremony' },
     caption: {
       bn: 'পবিত্র জলপূর্ণ ঘট হাতে শান্তি সংঘের সদস্যবৃন্দ',
@@ -237,7 +237,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p17',
-    src: '/assets/aistudio/IMG-20261021-WA0035_08b5e439.jpg',
+    src: './assets/aistudio/IMG-20261021-WA0035_08b5e439.jpg',
     title: { bn: 'বাঘাড় গ্রামে পূজার সকাল', en: 'Morning Rituals in Baghar Village' },
     caption: {
       bn: 'সবুজ ছায়াঘেরা বাঘাড় গ্রামে সপ্তমীর মঙ্গল শোভাযাত্রা',
@@ -248,7 +248,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p18',
-    src: '/assets/aistudio/IMG-20260823-WA0027_68aa65c7.jpg',
+    src: './assets/aistudio/IMG-20260823-WA0027_68aa65c7.jpg',
     title: { bn: 'আম্রপল্লব সহ খুঁটি পূজার আনন্দযাত্রা', en: 'Khuti Puja Mango Leaf Procession' },
     caption: {
       bn: 'পবিত্র আম্রপল্লব ও শঙ্খধ্বনির মধ্য দিয়ে মণ্ডপ নির্মাণের সূচনা',
@@ -259,7 +259,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p19',
-    src: '/assets/aistudio/IMG-20260822-WA0017_43afece9.jpg',
+    src: './assets/aistudio/IMG-20260822-WA0017_43afece9.jpg',
     title: { bn: 'বাঁশ সংগ্রহ ও মণ্ডপ প্রস্তুতি', en: 'Bamboo Collection & Pandal Prep' },
     caption: {
       bn: 'খুঁটি পূজার আগে বাঁশ সংগ্রহের কাজে স্বেচ্ছাসেবক সদস্যবৃন্দ',
@@ -270,7 +270,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p20',
-    src: '/assets/aistudio/IMG-20261012-WA0046_a923051b.jpg',
+    src: './assets/aistudio/IMG-20261012-WA0046_a923051b.jpg',
     title: { bn: 'সরকারি পূজা অনুদান গ্রহণ', en: 'Receiving Official Puja Grant' },
     caption: {
       bn: 'প্রশাসনের পক্ষ থেকে শারদীয় দুর্গোৎসবের অনুদানের চেক গ্রহণ করছেন ক্লাব প্রতিনিধি',
@@ -281,7 +281,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p21',
-    src: '/assets/aistudio/IMG-20261012-WA0033_b3964d97.jpg',
+    src: './assets/aistudio/IMG-20261012-WA0033_b3964d97.jpg',
     title: { bn: 'দুর্গোৎসব অনুদান প্রদান অনুষ্ঠান', en: 'Grant Handover Ceremony' },
     caption: {
       bn: 'অনুদান প্রদান অনুষ্ঠানে শান্তি সংঘের কার্যনির্বাহী সদস্যবৃন্দ',
@@ -292,7 +292,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p22',
-    src: '/assets/aistudio/IMG-20261015-WA0014_884f46f2.jpg',
+    src: './assets/aistudio/IMG-20261015-WA0014_884f46f2.jpg',
     title: { bn: 'পূজার বাজার ও প্রস্তুতি যাত্রা', en: 'Committee Preparation Journey' },
     caption: {
       bn: 'পূজার সামগ্রী সংগ্রহের উদ্দেশ্যে ট্রেনে সম্মিলিত যাত্রায় ক্লাব সদস্যরা',
@@ -303,7 +303,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p23',
-    src: '/assets/aistudio/IMG-20261012-WA0012_c0a4a8c7.jpg',
+    src: './assets/aistudio/IMG-20261012-WA0012_c0a4a8c7.jpg',
     title: { bn: 'সবুজ ধানের ক্ষেতের পথ ধরে', en: 'Village Road Across Green Fields' },
     caption: {
       bn: 'পূজার প্রস্তুতি কাজে বাঘাড়ের প্রাকৃতিক পথ ধরে তরুণ সদস্যদের যাত্রা',
@@ -314,7 +314,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p24',
-    src: '/assets/aistudio/IMG-20261012-WA0013_166d1860.jpg',
+    src: './assets/aistudio/IMG-20261012-WA0013_166d1860.jpg',
     title: { bn: 'শরতের বিকেলে ক্লাব সদস্যদের অভিযান', en: 'Autumn Afternoon Club Drive' },
     caption: {
       bn: 'দুর্গোৎসবের আমন্ত্রণ ও ব্যবস্থাপনার কাজে সম্মিলিত উদ্যোগ',
@@ -325,7 +325,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p25',
-    src: '/assets/aistudio/IMG-20260815-WA0022_1ffeb63d.jpg',
+    src: './assets/aistudio/IMG-20260815-WA0022_1ffeb63d.jpg',
     title: { bn: 'স্বাধীনতা দিবস উদযাপন — শান্তি সংঘ', en: 'Independence Day at Shanti Sangha' },
     caption: {
       bn: 'ক্লাব প্রাঙ্গণে জাতীয় পতাকা উত্তোলন ও সদস্যদের একত্রিত মুহূর্ত',
@@ -399,7 +399,7 @@ export const EVENT_DETAILS: Record<'cultural' | 'jatrapala' | 'orchestra', Event
         activity: { bn: 'শান্তি সংঘের বিশেষ শ্রুতিনাটক ও সমাপ্তি পর্ব', en: 'Shanti Sangha Special Audio-Drama & Closing' },
       },
     ],
-    coverImage: '/assets/aistudio/IMG-20261017-WA0027_ff135e33.jpg',
+    coverImage: './assets/aistudio/IMG-20261017-WA0027_ff135e33.jpg',
   },
   jatrapala: {
     id: 'jatrapala',
@@ -461,7 +461,7 @@ export const EVENT_DETAILS: Record<'cultural' | 'jatrapala' | 'orchestra', Event
         activity: { bn: 'দ্বিতীয় অঙ্ক ও সমাপ্তি', en: 'Act II & Grand Finale' },
       },
     ],
-    coverImage: '/assets/aistudio/IMG-20261015-WA0070_aede5207.jpg',
+    coverImage: './assets/aistudio/IMG-20261015-WA0070_aede5207.jpg',
   },
   orchestra: {
     id: 'orchestra',
@@ -519,7 +519,7 @@ export const EVENT_DETAILS: Record<'cultural' | 'jatrapala' | 'orchestra', Event
         activity: { bn: 'সমাপনী উৎসব সঙ্গীত ও ধন্যবাদ জ্ঞাপন', en: 'Closing Festive Medley & Vote of Thanks' },
       },
     ],
-    coverImage: '/assets/aistudio/IMG-20261017-WA0053_a43c150a.jpg',
+    coverImage: './assets/aistudio/IMG-20261017-WA0053_a43c150a.jpg',
   },
 };
 
